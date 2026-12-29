@@ -54,7 +54,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -241,7 +241,7 @@
                 <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">Nilai Layanan</h2>
             </div>
 
-            <div data-stagger class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-stagger class="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
                 @foreach ($values as $item)
                     @php
                         $vs = $valueStyles[$item['title']] ?? ['icon' => 'bg-blue-600 text-white', 'bar' => 'from-blue-500 to-sky-400'];

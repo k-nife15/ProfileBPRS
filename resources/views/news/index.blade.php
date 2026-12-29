@@ -32,7 +32,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -141,19 +141,20 @@
                         </div>
                     </article>
 
-                    {{-- Right: Stacked Latest News Bento (5 cols) --}}
+                    {{-- Right: Stacked Latest News Bento (5 cols, Swipeable on Mobile) --}}
                     @if (count($sideArticles) > 0)
-                        <div class="flex flex-col gap-4 lg:col-span-5" data-stagger>
+                        <div class="flex flex-col gap-3 lg:col-span-5" data-stagger>
                             <div class="flex items-center justify-between px-1">
                                 <span class="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Kabar Terbaru</span>
                                 <span class="text-xs font-medium text-slate-500">{{ count($sideArticles) }} Sorotan</span>
                             </div>
 
-                            @foreach ($sideArticles as $item)
-                                @php $meta = $getNewsMeta($item); @endphp
-                                <article data-news-item data-news-title="{{ $item['title'] }}"
-                                         data-spotlight data-spring-hover
-                                         class="group flex flex-1 items-center gap-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-200/70 transition duration-300 hover:ring-blue-200 hover:shadow-soft-lg">
+                            <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+                                @foreach ($sideArticles as $item)
+                                    @php $meta = $getNewsMeta($item); @endphp
+                                    <article data-news-item data-news-title="{{ $item['title'] }}"
+                                             data-spotlight data-spring-hover
+                                             class="group flex w-[82vw] max-w-[330px] shrink-0 snap-center items-center gap-3.5 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-200/70 transition duration-300 hover:ring-blue-200 hover:shadow-soft-lg lg:w-auto lg:max-w-none lg:flex-1 lg:gap-4">
                                     <a href="{{ route('news.show', $item['slug']) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface sm:h-28 sm:w-32">
                                         <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" width="495" height="400"
                                              class="h-full w-full object-cover transition duration-500 ease-brand group-hover:scale-105">
@@ -178,7 +179,8 @@
                                         </div>
                                     </div>
                                 </article>
-                            @endforeach
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                 </div>

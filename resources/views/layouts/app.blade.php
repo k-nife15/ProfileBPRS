@@ -260,7 +260,7 @@
             </div>
         </div>
 
-        <div class="border-t border-white/10">
+        <div class="border-t border-white/10 pb-20 md:pb-0">
             <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/75 sm:flex-row sm:px-6 lg:px-8">
                 <p>© {{ date('Y') }} {{ $site['legal_name'] }} (Bank Mitra Syariah Ponorogo)</p>
                 <div class="flex items-center gap-5">
@@ -274,5 +274,36 @@
         </div>
     </footer>
 
+    {{-- Mobile App Bottom Navigation Bar --}}
+    <nav aria-label="Navigasi cepat seluler"
+         class="fixed inset-x-3 bottom-3 z-40 rounded-2xl bg-white/95 p-1.5 shadow-hero ring-1 ring-slate-900/10 backdrop-blur-md md:hidden">
+        <div class="grid grid-cols-5 gap-1">
+            <a href="{{ route('home') }}"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isHome ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span>Beranda</span>
+            </a>
+            <a href="{{ route('products.index') }}"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isProducts ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                <span>Produk</span>
+            </a>
+            <a href="{{ route('news.index') }}"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isNews ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+                <span>Berita</span>
+            </a>
+            <a href="{{ route('profile') }}"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isProfile ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                <span>Profil</span>
+            </a>
+            <a href="{{ $waUrl }}" target="_blank" rel="noopener"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-50 py-2 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 transition">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span>WA</span>
+            </a>
+        </div>
+    </nav>
 </body>
 </html>

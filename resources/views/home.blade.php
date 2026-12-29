@@ -19,7 +19,7 @@
 
 @section('content')
     {{-- Full-Bleed Centered Cinematic Hero + Floating 4-Product Dock --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-16 text-white lg:pt-36 lg:pb-20">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
         {{-- Animated Geometric Syariah Linework --}}
         <svg class="pointer-events-none absolute -right-20 top-10 h-[460px] w-[460px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
@@ -48,8 +48,8 @@
                 </div>
             </div>
 
-            {{-- Floating Interactive 4-Product Dock (Directly in Hero, No Wrapper Box) --}}
-            <div id="produk" data-stagger class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {{-- Floating Interactive 4-Product Dock (Swipeable on Mobile, Grid on Tablet/Desktop) --}}
+            <div id="produk" data-stagger class="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
                 @foreach ($products as $product)
                     @php
                         $theme = $productThemes[$product['slug']] ?? 'from-blue-500/20 to-teal-500/10 ring-white/20';
@@ -57,7 +57,7 @@
                     <a href="{{ route('products.show', $product['slug']) }}"
                        data-tilt-card
                        data-spotlight
-                       class="group flex flex-col justify-between rounded-2xl bg-gradient-to-br {{ $theme }} p-5 text-left ring-1 backdrop-blur-sm transition duration-300 hover:ring-white/45 will-change-transform">
+                       class="group flex w-[76vw] max-w-[270px] shrink-0 snap-center flex-col justify-between rounded-2xl bg-gradient-to-br {{ $theme }} p-5 text-left ring-1 backdrop-blur-sm transition duration-300 hover:ring-white/45 will-change-transform sm:w-auto sm:max-w-none">
                         <div>
                             <div class="flex h-36 items-center justify-center rounded-xl bg-white/95 p-3">
                                 <img src="{{ asset($product['image']) }}" alt="{{ $product['title'] }}" width="234" height="300"
@@ -103,7 +103,7 @@
     {{-- Open Values Strip (No Heavy Box Grid) --}}
     <section class="bg-surface-warm py-16 lg:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-stagger class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-stagger class="grid grid-cols-2 gap-6 sm:gap-10 lg:grid-cols-4">
                 @foreach ($values as $item)
                     @php
                         $iconClass = $valueColors[$item['title']] ?? 'bg-blue-600 text-white';

@@ -58,7 +58,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -108,7 +108,7 @@
                 </p>
             </div>
 
-            <div data-stagger class="grid gap-5 lg:grid-cols-12">
+            <div data-stagger class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-12">
                 @foreach ($orderedCategories as $product)
                     @php
                         $pc = $productColors[$product['slug']] ?? [
@@ -126,7 +126,7 @@
                     <article id="{{ $product['slug'] }}"
                              data-spotlight
                              data-spring-hover
-                             class="{{ $pc['span'] }} group relative flex scroll-mt-24 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br {{ $pc['tint'] }} p-6 ring-1 ring-slate-200/80 shadow-soft transition duration-300 hover:shadow-soft-lg sm:p-8">
+                             class="{{ $pc['span'] }} group relative flex w-[84vw] max-w-[340px] shrink-0 snap-center scroll-mt-24 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br {{ $pc['tint'] }} p-6 ring-1 ring-slate-200/80 shadow-soft transition duration-300 hover:shadow-soft-lg sm:w-auto sm:max-w-none sm:p-8">
                         <div>
                             <div class="mb-5 flex items-center justify-between gap-4">
                                 <div class="h-1.5 w-16 rounded-full bg-gradient-to-r {{ $pc['bar'] }}"></div>
