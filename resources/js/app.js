@@ -1,11 +1,24 @@
 import { animate, inView, scroll, stagger } from 'motion';
 
-const hidePageLoader = () => {
+let loaderHideTimer = null;
+
+const hidePageLoader = (immediate = false) => {
     const loader = document.getElementById('page-loader');
     const bar = document.getElementById('page-load-bar');
     if (loader) {
-        loader.classList.add('opacity-0', 'pointer-events-none');
-        setTimeout(() => loader.classList.add('hidden'), 300);
+        if (loaderHideTimer) {
+            clearTimeout(loaderHideTimer);
+            loaderHideTimer = null;
+        }
+        const finishHide = () => {
+            loader.classList.add('opacity-0', 'pointer-events-none');
+            loaderHideTimer = setTimeout(() => loader.classList.add('hidden'), 280);
+        };
+        if (immediate) {
+            finishHide();
+        } else {
+            setTimeout(finishHide, 240);
+        }
     }
     if (bar && bar.style.width !== '0%' && bar.style.width !== '') {
         bar.style.width = '100%';
@@ -19,19 +32,35 @@ const hidePageLoader = () => {
 };
 
 const showPageProgress = () => {
+    const loader = document.getElementById('page-loader');
     const bar = document.getElementById('page-load-bar');
-    if (!bar) return;
-    bar.classList.remove('opacity-0');
-    bar.style.width = '68%';
+    if (loader) {
+        if (loaderHideTimer) {
+            clearTimeout(loaderHideTimer);
+            loaderHideTimer = null;
+        }
+        loader.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+    }
+    if (bar) {
+        bar.classList.remove('opacity-0');
+        bar.style.width = '72%';
+    }
 };
 
-window.addEventListener('pageshow', hidePageLoader);
+window.addEventListener('pageshow', (e) => {
+    if (e.persisted) {
+        hidePageLoader(true);
+    }
+});
+window.addEventListener('load', () => hidePageLoader(false));
 window.addEventListener('beforeunload', showPageProgress);
+window.addEventListener('pagehide', showPageProgress);
+
+// Safety fallback in case a slow third-party resource delays window.load
+setTimeout(() => hidePageLoader(true), 2500);
 
 document.addEventListener('DOMContentLoaded', () => {
-    hidePageLoader();
-
-    // Show top loading progress bar on internal navigation & form submit
+    // Show branded loader & top progress bar on internal navigation & form submit
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a[href]');
         if (!link) return;

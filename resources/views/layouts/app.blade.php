@@ -11,7 +11,7 @@
 <body class="bg-surface-warm font-sans text-ink antialiased">
     {{-- Top Loading Progress Bar --}}
     <div id="page-load-bar" aria-hidden="true"
-         class="pointer-events-none fixed left-0 top-0 z-50 h-[3px] w-0 bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-500 opacity-0 shadow-[0_0_10px_rgba(16,185,129,0.55)] transition-[width,opacity] duration-300 ease-brand"></div>
+         class="pointer-events-none fixed left-0 top-0 z-50 h-1 w-0 bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-500 opacity-0 shadow-[0_0_12px_rgba(16,185,129,0.65)] transition-[width,opacity] duration-300 ease-brand"></div>
 
     {{-- Branded Page Loader Overlay --}}
     <div id="page-loader" aria-hidden="true"
