@@ -153,59 +153,17 @@
                 </a>
             </div>
 
-            <button id="mobile-menu-button" type="button" aria-label="Buka menu navigasi" aria-expanded="false"
-                    class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface text-brand-navy hover:bg-slate-200/70 transition">
-                <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            </button>
-        </header>
-
-        <div id="mobile-menu" class="pointer-events-auto mx-auto mt-2 hidden max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-2xl bg-white p-3 shadow-hero ring-1 ring-slate-900/10 md:hidden">
-            <nav class="flex flex-col gap-1" aria-label="Navigasi seluler">
-                <a href="{{ route('home') }}" class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm {{ $isHome ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">Beranda</a>
-                <details class="rounded-xl">
-                    <summary class="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm {{ $isProducts ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">
-                        <span>Produk</span>
-                        <svg class="h-4 w-4 opacity-70" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                    </summary>
-                    <div class="mt-1 flex flex-col gap-1 pl-4">
-                        <a href="{{ route('products.index') }}" class="flex min-h-[38px] items-center rounded-lg px-3 text-xs font-semibold text-brand-navy hover:bg-surface">Semua Produk</a>
-                        <a href="{{ route('products.show', 'tabungan') }}" class="flex min-h-[38px] items-center rounded-lg px-3 text-xs font-semibold text-blue-700 hover:bg-surface">Tabungan</a>
-                        <a href="{{ route('products.show', 'tabungan-mitra') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Tabungan Mitra iB</a>
-                        <a href="{{ route('products.show', 'tabungan-mitra-ekspres') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Tabungan Mitra Ekspres iB</a>
-                        <a href="{{ route('products.show', 'tabungan-simpel') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Tabungan SimPel iB</a>
-                        <a href="{{ route('products.show', 'tabungan-at-tamami') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Tabungan At-Tamami iB</a>
-                        <a href="{{ route('products.show', 'pembiayaan') }}" class="flex min-h-[38px] items-center rounded-lg px-3 text-xs font-semibold text-emerald-700 hover:bg-surface">Pembiayaan</a>
-                        <a href="{{ route('products.show', 'pembiayaan-mitra-usaha') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Pembiayaan Mitra Usaha iB</a>
-                        <a href="{{ route('products.show', 'pembiayaan-mitra-karya-ib') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Pembiayaan Mitra Karya iB</a>
-                        <a href="{{ route('products.show', 'pembiayaan-mikro-ekspres-ib') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Pembiayaan Mikro Ekspres iB</a>
-                        <a href="{{ route('products.show', 'pembiayaan-kepemilikan-emas') }}" class="flex min-h-[36px] items-center rounded-lg pl-6 pr-3 text-xs text-slate-600 hover:bg-surface">Pembiayaan Kepemilikan Emas</a>
-                        <a href="{{ route('products.show', 'deposito-ib-mudharabah') }}" class="flex min-h-[38px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Deposito iB Mudharabah</a>
-                        <a href="{{ route('products.show', 'gadai-syariah') }}" class="flex min-h-[38px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Gadai Syariah Mitra iB</a>
-                    </div>
-                </details>
-                <a href="{{ route('news.index') }}" class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm {{ $isNews ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">Berita &amp; Video</a>
-                <details class="rounded-xl">
-                    <summary class="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm {{ $isProfile ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">
-                        <span>Profil</span>
-                        <svg class="h-4 w-4 opacity-70" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-                    </summary>
-                    <div class="mt-1 flex flex-col gap-1 pl-4">
-                        <a href="{{ route('profile') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs font-semibold text-brand-navy hover:bg-surface">Profil Perusahaan</a>
-                        <a href="{{ route('profile.vision') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Motto, Visi Misi dan Tujuan</a>
-                        <a href="{{ route('profile.awards') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Penghargaan</a>
-                        <a href="{{ route('profile.structure') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Struktur Organisasi</a>
-                        <a href="{{ route('profile.reports') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Laporan Keuangan</a>
-                        <a href="{{ route('profile.internship') }}" class="flex min-h-[40px] items-center rounded-lg px-3 text-xs text-slate-600 hover:bg-surface">Mitra Internship Program</a>
-                    </div>
-                </details>
-                <a href="{{ route('gallery') }}" class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm {{ $isGallery ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">Galeri</a>
-                <a href="{{ route('contact') }}" class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm {{ $isContact ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">Kontak</a>
-                <a href="{{ $waUrl }}" target="_blank" rel="noopener"
-                   class="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-emerald-600 px-4 text-sm font-semibold text-white">
-                    Konsultasi via WhatsApp
+            <div class="flex shrink-0 items-center gap-1.5 md:hidden">
+                <a href="{{ route('gallery') }}"
+                   class="inline-flex h-9 items-center rounded-full px-3 text-xs font-semibold transition {{ $isGallery ? 'bg-brand-navy text-white' : 'bg-surface text-brand-navy hover:bg-slate-200/70' }}">
+                    Galeri
                 </a>
-            </nav>
-        </div>
+                <a href="{{ $waUrl }}" target="_blank" rel="noopener"
+                   class="inline-flex h-9 items-center rounded-full bg-gradient-to-r from-blue-600 to-emerald-600 px-3.5 text-xs font-semibold text-white shadow-soft">
+                    WA
+                </a>
+            </div>
+        </header>
     </div>
 
     <main id="beranda">
@@ -298,10 +256,10 @@
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
                 <span>Profil</span>
             </a>
-            <a href="{{ $waUrl }}" target="_blank" rel="noopener"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-50 py-2 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 transition">
-                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                <span>WA</span>
+            <a href="{{ route('contact') }}"
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isContact ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Kontak</span>
             </a>
         </div>
     </nav>
