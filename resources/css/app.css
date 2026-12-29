@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --color-brand-navy: #0f2942;
+    --color-brand-navy-deep: #0b1f33;
+    --color-brand-blue: #2563eb;
+    --color-brand-blue-dark: #1d4ed8;
+    --color-brand-teal: #0d9488;
+    --color-brand-green: #16a34a;
+    --color-brand-green-hover: #15803d;
+    --color-brand-gold: #f59e0b;
+    --color-surface: #e8eef7;
+    --color-surface-warm: #f3f6fb;
+    --color-surface-paper: #ffffff;
+    --color-ink: #0f172a;
+    --color-rule: #d5dfec;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    ::selection {
+        background-color: #2563eb;
+        color: #ffffff;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid #2563eb;
+        outline-offset: 2px;
+    }
+}
+
+.ease-brand {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Vibrant colorful brand gradients (Blue -> Teal -> Syariah Green + Warm Gold glow) */
+.bg-syariah-motif {
+    background-color: #0f2942;
+    background-image:
+        radial-gradient(ellipse 65% 80% at 88% 12%, rgba(22, 163, 74, 0.42) 0%, transparent 58%),
+        radial-gradient(ellipse 55% 70% at 12% 85%, rgba(37, 99, 235, 0.45) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 50% at 50% 50%, rgba(13, 148, 136, 0.25) 0%, transparent 65%);
+}
+
+.bg-terracotta-surface {
+    background-color: #163a5c;
+    background-image:
+        linear-gradient(135deg, #1e4b78 0%, #0f5257 55%, #14532d 100%);
+}
+
+.bg-syariah-motif-deep {
+    background-color: #0b1f33;
+    background-image:
+        radial-gradient(ellipse 60% 70% at 90% 10%, rgba(37, 99, 235, 0.26) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 10% 90%, rgba(13, 148, 136, 0.2) 0%, transparent 60%);
+}
+
+/* Motion graphics: SVG linework draw + gentle ambient glow */
+@keyframes drawStroke {
+    from {
+        stroke-dashoffset: 620;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(1.5deg);
+    }
+}
+
+.svg-draw {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: drawStroke 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.svg-draw-delay {
+    stroke-dasharray: 620;
+    stroke-dashoffset: 620;
+    animation: drawStroke 2.2s 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-float {
+    animation: gentleFloat 7s ease-in-out infinite;
+}
+
+/* 21st.dev-style Cursor Spotlight Card */
+[data-spotlight] {
+    position: relative;
+    overflow: hidden;
+}
+
+[data-spotlight]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.12), transparent 65%);
+    transition: opacity 0.25s ease;
+}
+
+[data-spotlight]:hover::before {
+    opacity: 1;
+}
+
+/* 21st.dev-style Shimmer CTA sweep */
+@keyframes shimmerSweep {
+    0% {
+        transform: translateX(-120%) skewX(-20deg);
+    }
+    100% {
+        transform: translateX(240%) skewX(-20deg);
+    }
+}
+
+.btn-shimmer {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: shimmerSweep 3.4s ease-in-out infinite;
+}
+
+/* 21st.dev-style Infinite Marquee (pauses on hover) */
+@keyframes marqueeScroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.shadow-soft {
+    box-shadow: 0 12px 30px -14px rgba(15, 41, 66, 0.14), 0 2px 8px -2px rgba(15, 41, 66, 0.06);
+}
+
+.shadow-soft-lg {
+    box-shadow: 0 22px 44px -16px rgba(15, 41, 66, 0.22), 0 4px 12px -4px rgba(15, 41, 66, 0.08);
+}
+
+.shadow-hero {
+    box-shadow: 0 24px 56px -20px rgba(11, 31, 51, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .svg-draw,
+    .svg-draw-delay {
+        stroke-dashoffset: 0;
+        animation: none;
+    }
+
+    .motion-float,
+    .btn-shimmer::after,
+    .marquee-track {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
