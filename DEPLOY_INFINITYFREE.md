@@ -41,6 +41,8 @@ QUEUE_CONNECTION=sync
 2. Buat file `.htaccess` di dalam `htdocs/` (sejajar dengan `app/`, `public/`, `vendor/`) agar semua trafik diarahkan ke `public/` dan file sensitif tetap terlindungi:
 
 ```apache
+DirectoryIndex public/index.php
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
