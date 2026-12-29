@@ -13,7 +13,7 @@
 @endphp
 
 @section('content')
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -50,7 +50,7 @@
         <div data-stagger class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
             @foreach ($reports as $year => $items)
                 @php $yt = $yearThemes[$loop->index % count($yearThemes)]; @endphp
-                <div data-spotlight class="overflow-hidden rounded-3xl bg-white p-7 shadow-soft ring-1 ring-slate-200/70">
+                <div data-spotlight class="overflow-hidden rounded-3xl bg-white p-5 shadow-soft ring-1 ring-slate-200/70 sm:p-7">
                     <div class="mb-4 flex items-center justify-between gap-3">
                         <div class="h-1.5 w-14 rounded-full bg-gradient-to-r {{ $yt['bar'] }}"></div>
                         <span class="rounded-full px-3 py-1 text-xs font-semibold ring-1 {{ $yt['badge'] }}">

@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[320px] w-[320px] opacity-20 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <circle cx="120" cy="120" r="90" stroke="#60a5fa" stroke-width="1" class="svg-draw-delay"/>

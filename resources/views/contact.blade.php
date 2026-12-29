@@ -9,7 +9,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -32,7 +32,7 @@
     <section class="bg-surface-warm py-14 lg:py-18">
         <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             {{-- Form --}}
-            <div data-spotlight class="rounded-2xl bg-white p-7 shadow-soft sm:p-10 lg:col-span-7">
+            <div data-spotlight class="rounded-2xl bg-white p-5 shadow-soft sm:p-10 lg:col-span-7">
                 <h2 class="text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">Kirim Pesan</h2>
                 <p class="mt-1.5 text-sm text-slate-600">Kolom bertanda bintang (*) wajib diisi.</p>
 

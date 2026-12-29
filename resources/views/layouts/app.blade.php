@@ -221,7 +221,7 @@
         <div class="border-t border-white/10 pb-20 md:pb-0">
             <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-white/75 sm:flex-row sm:px-6 lg:px-8">
                 <p>© {{ date('Y') }} {{ $site['legal_name'] }} (Bank Mitra Syariah Ponorogo)</p>
-                <div class="flex items-center gap-5">
+                <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                     <a href="{{ route('gallery') }}" class="hover:text-white transition">Galeri</a>
                     <a href="{{ route('contact') }}" class="hover:text-white transition">Kontak</a>
                     <a href="https://instagram.com/mitrasyariahbank/" target="_blank" rel="noopener" class="hover:text-white transition">Instagram</a>

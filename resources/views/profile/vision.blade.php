@@ -4,7 +4,7 @@
 @section('description', 'Motto, Visi, Misi, dan Tujuan PT BPRS Mitra Mentari Sejahtera (Bank Mitra Syariah Ponorogo).')
 
 @section('content')
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -33,25 +33,25 @@
     <section class="bg-surface-warm py-14 lg:py-18">
         <div data-stagger class="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             {{-- Motto (5 cols) --}}
-            <article data-spotlight data-spring-hover class="flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/90 via-white to-sky-50/50 p-8 shadow-soft ring-1 ring-slate-200/80 lg:col-span-5">
+            <article data-spotlight data-spring-hover class="flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50/90 via-white to-sky-50/50 p-6 shadow-soft ring-1 ring-slate-200/80 sm:p-8 lg:col-span-5">
                 <div>
                     <div class="mb-5 flex items-center justify-between">
                         <div class="h-1.5 w-14 rounded-full bg-gradient-to-r from-blue-500 to-sky-400"></div>
                         <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-200/70">01 &bull; Motto</span>
                     </div>
-                    <p class="text-2xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl">“{{ $visionMission['motto'] }}”</p>
+                    <p class="text-xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl">“{{ $visionMission['motto'] }}”</p>
                 </div>
                 <p class="mt-6 text-xs font-medium text-slate-500">Semangat layanan cepat, bersahabat, dan transparan.</p>
             </article>
 
             {{-- Visi (7 cols) --}}
-            <article data-spotlight data-spring-hover class="flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-green-50/50 p-8 shadow-soft ring-1 ring-slate-200/80 lg:col-span-7">
+            <article data-spotlight data-spring-hover class="flex flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-50/90 via-white to-green-50/50 p-6 shadow-soft ring-1 ring-slate-200/80 sm:p-8 lg:col-span-7">
                 <div>
                     <div class="mb-5 flex items-center justify-between">
                         <div class="h-1.5 w-14 rounded-full bg-gradient-to-r from-emerald-600 to-green-400"></div>
                         <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200/70">02 &bull; Visi</span>
                     </div>
-                    <p class="text-2xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl">“{{ $visionMission['vision'] }}”</p>
+                    <p class="text-xl font-bold leading-snug tracking-tight text-brand-navy sm:text-3xl">“{{ $visionMission['vision'] }}”</p>
                 </div>
                 <p class="mt-6 text-xs font-medium text-slate-500">Menjadi lembaga keuangan syariah yang sehat, terpercaya, dan berdampak.</p>
             </article>

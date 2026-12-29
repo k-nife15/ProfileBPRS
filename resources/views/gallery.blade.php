@@ -5,7 +5,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-32 pb-14 text-white lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -27,7 +27,7 @@
     {{-- Photo Grid --}}
     <section class="bg-surface-warm py-14 lg:py-18">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-stagger class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-stagger class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
                 @foreach ($gallery as $index => $item)
                     <button type="button"
                             data-lightbox-src="{{ asset($item['image']) }}"
@@ -91,7 +91,7 @@
     </section>
 
     {{-- Accessible Lightbox Dialog --}}
-    <dialog id="gallery-lightbox" class="m-auto max-w-4xl rounded-2xl bg-brand-navy p-2 text-white backdrop:bg-slate-950/80">
+    <dialog id="gallery-lightbox" class="m-auto w-[calc(100vw-1.5rem)] max-w-4xl rounded-2xl bg-brand-navy p-2 text-white backdrop:bg-slate-950/80">
         <div class="relative">
             <button id="gallery-lightbox-close" type="button" aria-label="Tutup foto"
                     class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/75 text-white hover:bg-slate-950 transition">
