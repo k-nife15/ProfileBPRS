@@ -48,7 +48,8 @@ QUEUE_CONNECTION=sync
     RewriteRule ^(\.env|composer\.(json|lock)|package(-lock)?\.json|artisan)$ - [F,L]
     RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)/ - [F,L]
 
-    # Arahkan semua request ke folder public/
+    # Arahkan semua request ke folder public/ (hindari rewrite loop)
+    RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
 ```
