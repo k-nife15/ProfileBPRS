@@ -9,6 +9,23 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-surface-warm font-sans text-ink antialiased">
+    {{-- Top Loading Progress Bar --}}
+    <div id="page-load-bar" aria-hidden="true"
+         class="pointer-events-none fixed left-0 top-0 z-50 h-[3px] w-0 bg-gradient-to-r from-blue-500 via-teal-400 to-emerald-500 opacity-0 shadow-[0_0_10px_rgba(16,185,129,0.55)] transition-[width,opacity] duration-300 ease-brand"></div>
+
+    {{-- Branded Page Loader Overlay --}}
+    <div id="page-loader" aria-hidden="true"
+         class="fixed inset-0 z-50 flex items-center justify-center bg-surface-warm/90 backdrop-blur-sm transition-opacity duration-300 ease-brand">
+        <div class="flex flex-col items-center gap-3 rounded-3xl bg-white px-7 py-5 shadow-hero ring-1 ring-slate-200/80">
+            <div class="relative flex h-12 w-12 items-center justify-center">
+                <span class="absolute inset-0 rounded-full border-2 border-slate-100"></span>
+                <span class="page-loader-ring absolute inset-0 rounded-full border-2 border-transparent border-t-blue-600 border-r-emerald-500"></span>
+                <img src="{{ asset('images/logo-bprs.png') }}" alt="" width="300" height="212" class="h-6 w-auto object-contain">
+            </div>
+            <span class="text-xs font-semibold tracking-wide text-brand-navy">Memuat halaman...</span>
+        </div>
+    </div>
+
     <a href="#beranda" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
         Lewati ke konten utama
     </a>

@@ -1,6 +1,52 @@
 import { animate, inView, scroll, stagger } from 'motion';
 
+const hidePageLoader = () => {
+    const loader = document.getElementById('page-loader');
+    const bar = document.getElementById('page-load-bar');
+    if (loader) {
+        loader.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => loader.classList.add('hidden'), 300);
+    }
+    if (bar && bar.style.width !== '0%' && bar.style.width !== '') {
+        bar.style.width = '100%';
+        setTimeout(() => {
+            bar.classList.add('opacity-0');
+            setTimeout(() => {
+                bar.style.width = '0%';
+            }, 250);
+        }, 180);
+    }
+};
+
+const showPageProgress = () => {
+    const bar = document.getElementById('page-load-bar');
+    if (!bar) return;
+    bar.classList.remove('opacity-0');
+    bar.style.width = '68%';
+};
+
+window.addEventListener('pageshow', hidePageLoader);
+window.addEventListener('beforeunload', showPageProgress);
+
 document.addEventListener('DOMContentLoaded', () => {
+    hidePageLoader();
+
+    // Show top loading progress bar on internal navigation & form submit
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.target === '_blank' || link.hasAttribute('download')) return;
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+        if (link.origin === window.location.origin && link.pathname !== window.location.pathname) {
+            showPageProgress();
+        }
+    });
+
+    document.addEventListener('submit', () => {
+        showPageProgress();
+    });
+
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // Sticky header elevation on scroll

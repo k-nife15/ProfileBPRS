@@ -78,6 +78,22 @@
         radial-gradient(ellipse 50% 60% at 10% 90%, rgba(13, 148, 136, 0.2) 0%, transparent 60%);
 }
 
+@keyframes loaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.page-loader-ring {
+    animation: loaderSpin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .page-loader-ring {
+        animation: none;
+    }
+}
+
 /* Motion graphics: SVG linework draw + gentle ambient glow */
 @keyframes drawStroke {
     from {
