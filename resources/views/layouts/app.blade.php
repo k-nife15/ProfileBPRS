@@ -27,9 +27,9 @@
     {{-- 21st.dev-style Floating Pill Header --}}
     <div class="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8 pointer-events-none">
         <header id="site-header" class="pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full bg-white/90 px-4 shadow-soft ring-1 ring-slate-900/10 backdrop-blur-md transition-shadow duration-200 sm:px-6">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0" aria-label="Beranda Bank Mitra Syariah Ponorogo">
-                <img src="{{ asset('images/logo-bprs.png') }}" alt="Bank Mitra Syariah Ponorogo" width="300" height="212" class="h-9 w-auto object-contain">
-                <span class="hidden lg:block text-sm font-bold tracking-tight text-brand-navy">{{ $site['name'] }}</span>
+            <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5" aria-label="Beranda Bank Mitra Syariah Ponorogo">
+                <img src="{{ asset('images/logo-bprs.png') }}" alt="Bank Mitra Syariah Ponorogo" width="300" height="212" class="h-8 w-auto shrink-0 object-contain sm:h-9">
+                <span class="truncate text-xs font-bold tracking-tight text-brand-navy sm:text-sm md:hidden lg:block">{{ $site['name'] }}</span>
             </a>
 
             <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi utama">
@@ -142,7 +142,7 @@
             </button>
         </header>
 
-        <div id="mobile-menu" class="pointer-events-auto mx-auto mt-2 hidden max-w-6xl rounded-2xl bg-white p-3 shadow-hero ring-1 ring-slate-900/10 md:hidden">
+        <div id="mobile-menu" class="pointer-events-auto mx-auto mt-2 hidden max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-2xl bg-white p-3 shadow-hero ring-1 ring-slate-900/10 md:hidden">
             <nav class="flex flex-col gap-1" aria-label="Navigasi seluler">
                 <a href="{{ route('home') }}" class="flex min-h-[44px] items-center rounded-xl px-3.5 text-sm {{ $isHome ? 'font-semibold text-white bg-brand-navy' : 'font-medium text-slate-700 hover:bg-surface' }}">Beranda</a>
                 <details class="rounded-xl">

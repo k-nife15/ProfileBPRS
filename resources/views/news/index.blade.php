@@ -103,7 +103,7 @@
                     {{-- Left: Full-Bleed Overlay Featured Headline Card (7 cols) --}}
                     <article data-news-item data-news-title="{{ $featured['title'] }}"
                              data-spotlight
-                             class="group relative flex min-h-[430px] flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 lg:col-span-7 lg:min-h-[500px]">
+                             class="group relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 sm:min-h-[430px] lg:col-span-7 lg:min-h-[500px]">
                         <img src="{{ asset($featured['image']) }}" alt="{{ $featured['title'] }}" width="495" height="400"
                              fetchpriority="high"
                              class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-brand group-hover:scale-105">
@@ -154,7 +154,7 @@
                                 <article data-news-item data-news-title="{{ $item['title'] }}"
                                          data-spotlight data-spring-hover
                                          class="group flex flex-1 items-center gap-4 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-200/70 transition duration-300 hover:ring-blue-200 hover:shadow-soft-lg">
-                                    <a href="{{ route('news.show', $item['slug']) }}" class="h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-surface sm:h-28 sm:w-32">
+                                    <a href="{{ route('news.show', $item['slug']) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface sm:h-28 sm:w-32">
                                         <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" width="495" height="400"
                                              class="h-full w-full object-cover transition duration-500 ease-brand group-hover:scale-105">
                                     </a>

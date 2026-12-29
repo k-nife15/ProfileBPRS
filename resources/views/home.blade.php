@@ -29,7 +29,7 @@
 
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center">
-                <h1 class="text-balance text-4xl font-bold leading-[1.08] tracking-[-0.03em] sm:text-6xl">
+                <h1 class="text-balance text-[30px] font-bold leading-[1.12] tracking-[-0.03em] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
                     Amanah menjaga <span class="text-sky-300">harta</span>, menebar <span class="text-emerald-300">manfaat</span> sesuai syariat.
                 </h1>
                 <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
@@ -163,12 +163,12 @@
                 </div>
 
                 <button type="button" data-carousel-prev aria-label="Banner sebelumnya"
-                        class="absolute left-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy/80 text-white hover:bg-brand-navy transition">
-                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                        class="absolute left-2 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy/80 text-white hover:bg-brand-navy transition sm:left-3 sm:h-10 sm:w-10">
+                    <svg class="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
                 <button type="button" data-carousel-next aria-label="Banner berikutnya"
-                        class="absolute right-3 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-brand-navy/80 text-white hover:bg-brand-navy transition">
-                    <svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                        class="absolute right-2 top-1/2 z-20 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-brand-navy/80 text-white hover:bg-brand-navy transition sm:right-3 sm:h-10 sm:w-10">
+                    <svg class="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
 
                 <div class="h-1.5 w-full bg-slate-200">

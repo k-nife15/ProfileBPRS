@@ -130,38 +130,42 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        document.querySelectorAll('[data-spring-hover]').forEach((el) => {
-            el.addEventListener('mouseenter', () => {
-                animate(el, { y: -4, scale: 1.01 }, { duration: 0.22, easing: [0.16, 1, 0.3, 1] });
-            });
-            el.addEventListener('mouseleave', () => {
-                animate(el, { y: 0, scale: 1 }, { duration: 0.22, easing: [0.16, 1, 0.3, 1] });
-            });
-        });
+        const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-        // 5. Subtle 21st.dev-style 3D Tilt on the Hero showcase card
-        document.querySelectorAll('[data-tilt-card]').forEach((card) => {
-            card.style.transformStyle = 'preserve-3d';
-            card.addEventListener('pointermove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const px = (e.clientX - rect.left) / rect.width - 0.5;
-                const py = (e.clientY - rect.top) / rect.height - 0.5;
-                const rotateY = px * 8;
-                const rotateX = -py * 8;
-                animate(
-                    card,
-                    { transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)` },
-                    { duration: 0.18, easing: 'ease-out' }
-                );
+        if (canHover) {
+            document.querySelectorAll('[data-spring-hover]').forEach((el) => {
+                el.addEventListener('mouseenter', () => {
+                    animate(el, { y: -4, scale: 1.01 }, { duration: 0.22, easing: [0.16, 1, 0.3, 1] });
+                });
+                el.addEventListener('mouseleave', () => {
+                    animate(el, { y: 0, scale: 1 }, { duration: 0.22, easing: [0.16, 1, 0.3, 1] });
+                });
             });
-            card.addEventListener('pointerleave', () => {
-                animate(
-                    card,
-                    { transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg)' },
-                    { duration: 0.45, easing: [0.16, 1, 0.3, 1] }
-                );
+
+            // 5. Subtle 21st.dev-style 3D Tilt on the Hero showcase card
+            document.querySelectorAll('[data-tilt-card]').forEach((card) => {
+                card.style.transformStyle = 'preserve-3d';
+                card.addEventListener('pointermove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const px = (e.clientX - rect.left) / rect.width - 0.5;
+                    const py = (e.clientY - rect.top) / rect.height - 0.5;
+                    const rotateY = px * 8;
+                    const rotateX = -py * 8;
+                    animate(
+                        card,
+                        { transform: `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)` },
+                        { duration: 0.18, easing: 'ease-out' }
+                    );
+                });
+                card.addEventListener('pointerleave', () => {
+                    animate(
+                        card,
+                        { transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg)' },
+                        { duration: 0.45, easing: [0.16, 1, 0.3, 1] }
+                    );
+                });
             });
-        });
+        }
     }
 
     // Product category filter pills on /produk

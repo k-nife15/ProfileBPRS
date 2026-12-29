@@ -242,8 +242,8 @@
                     </div>
                 </div>
 
-                {{-- Right Column: Sticky Summary & Action Card (4 cols) --}}
-                <aside class="lg:sticky lg:top-24 lg:col-span-4">
+                {{-- Right Column: Sticky Summary & Action Card (4 cols, shown first on mobile) --}}
+                <aside class="order-first lg:order-none lg:sticky lg:top-24 lg:col-span-4">
                     <div data-spotlight class="overflow-hidden rounded-3xl bg-white shadow-soft-lg ring-1 ring-slate-200/80">
                         <div class="h-1.5 w-full bg-gradient-to-r {{ $theme['bar'] }}"></div>
 
