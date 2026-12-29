@@ -103,7 +103,7 @@
                     {{-- Left: Full-Bleed Overlay Featured Headline Card (7 cols) --}}
                     <article data-news-item data-news-title="{{ $featured['title'] }}"
                              data-spotlight
-                             class="group relative flex min-h-[360px] flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 sm:min-h-[430px] lg:col-span-7 lg:min-h-[500px]">
+                             class="group relative flex min-h-[360px] min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 sm:min-h-[430px] lg:col-span-7 lg:min-h-[500px]">
                         <img src="{{ asset($featured['image']) }}" alt="{{ $featured['title'] }}" width="495" height="400"
                              fetchpriority="high"
                              class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-brand group-hover:scale-105">
@@ -143,7 +143,7 @@
 
                     {{-- Right: Stacked Latest News Bento (5 cols, Swipeable on Mobile) --}}
                     @if (count($sideArticles) > 0)
-                        <div class="flex flex-col gap-3 lg:col-span-5" data-stagger>
+                        <div class="flex min-w-0 flex-col gap-3 lg:col-span-5" data-stagger>
                             <div class="flex items-center justify-between px-1">
                                 <span class="text-xs font-semibold uppercase tracking-[0.14em] text-blue-700">Kabar Terbaru</span>
                                 <span class="text-xs font-medium text-slate-500">{{ count($sideArticles) }} Sorotan</span>
