@@ -6,11 +6,6 @@
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
     <section class="relative -mt-[56px] overflow-hidden bg-syariah-motif pt-20 pb-10 text-white md:-mt-[76px] md:pt-32 md:pb-14 lg:pt-36 lg:pb-16">
-        <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
-            <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
-            <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
-        </svg>
-
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <nav aria-label="Breadcrumb" class="mb-4 text-xs text-white/75">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>

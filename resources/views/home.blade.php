@@ -20,13 +20,6 @@
 @section('content')
     {{-- Full-Bleed Centered Cinematic Hero + Floating 4-Product Dock --}}
     <section class="relative -mt-[56px] overflow-hidden bg-syariah-motif pt-20 pb-10 text-white md:-mt-[76px] md:pt-32 md:pb-16 lg:pt-36 lg:pb-20">
-        {{-- Animated Geometric Syariah Linework --}}
-        <svg class="pointer-events-none absolute -right-20 top-10 h-[460px] w-[460px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
-            <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
-            <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
-            <circle cx="120" cy="120" r="92" stroke="#60a5fa" stroke-width="1" class="svg-draw"/>
-        </svg>
-
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="mx-auto max-w-3xl text-center">
                 <h1 class="text-balance text-[30px] font-bold leading-[1.12] tracking-[-0.03em] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
