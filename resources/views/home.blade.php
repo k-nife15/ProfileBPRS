@@ -60,9 +60,12 @@
                             <h2 class="mt-3 text-sm font-bold text-white group-hover:text-amber-300 transition sm:mt-4 sm:text-lg">{{ $product['title'] }}</h2>
                             <p class="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/80 sm:mt-1.5 sm:line-clamp-none sm:text-xs">{{ $product['summary'] }}</p>
                         </div>
-                        <span class="mt-3 inline-block text-[11px] font-semibold text-emerald-300 underline underline-offset-4 group-hover:text-white sm:mt-4 sm:text-xs">
-                            Lihat {{ $product['title'] }}
-                        </span>
+                        <div class="mt-3 sm:mt-4">
+                            <span class="inline-flex items-center gap-1 rounded-full bg-white/12 px-3 py-1 text-[11px] font-semibold text-emerald-200 ring-1 ring-white/15 transition group-hover:bg-white group-hover:text-brand-navy sm:px-3.5 sm:py-1.5 sm:text-xs">
+                                Selengkapnya
+                                <span class="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">&rarr;</span>
+                            </span>
+                        </div>
                     </a>
                 @endforeach
             </div>
