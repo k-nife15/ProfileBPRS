@@ -32,7 +32,7 @@
 
 @section('content')
     {{-- Full-Bleed Hero Behind Floating Pill Header --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-10 text-white sm:pt-32 sm:pb-14 lg:pt-36 lg:pb-16">
+    <section class="relative -mt-[56px] overflow-hidden bg-syariah-motif pt-20 pb-10 text-white md:-mt-[76px] md:pt-32 md:pb-14 lg:pt-36 lg:pb-16">
         <svg class="pointer-events-none absolute -right-16 top-12 h-[360px] w-[360px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
             <rect x="45" y="45" width="150" height="150" rx="8" transform="rotate(45 120 120)" stroke="#f59e0b" stroke-width="1.2" class="svg-draw-delay"/>
@@ -103,7 +103,7 @@
                     {{-- Left: Full-Bleed Overlay Featured Headline Card (7 cols) --}}
                     <article data-news-item data-news-title="{{ $featured['title'] }}"
                              data-spotlight
-                             class="group relative flex min-h-[360px] min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 sm:min-h-[430px] lg:col-span-7 lg:min-h-[500px]">
+                             class="group relative flex min-h-[300px] min-w-0 flex-col justify-between overflow-hidden rounded-3xl bg-brand-navy text-white shadow-soft-lg ring-1 ring-slate-900/10 sm:min-h-[430px] lg:col-span-7 lg:min-h-[500px]">
                         <img src="{{ asset($featured['image']) }}" alt="{{ $featured['title'] }}" width="495" height="400"
                              fetchpriority="high"
                              class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-brand group-hover:scale-105">
@@ -141,7 +141,7 @@
                         </div>
                     </article>
 
-                    {{-- Right: Stacked Latest News Bento (5 cols, Swipeable on Mobile) --}}
+                    {{-- Right: Stacked Latest News Bento (5 cols, Clean Vertical List on Mobile) --}}
                     @if (count($sideArticles) > 0)
                         <div class="flex min-w-0 flex-col gap-3 lg:col-span-5" data-stagger>
                             <div class="flex items-center justify-between px-1">
@@ -149,12 +149,12 @@
                                 <span class="text-xs font-medium text-slate-500">{{ count($sideArticles) }} Sorotan</span>
                             </div>
 
-                            <div class="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:flex-col lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
+                            <div class="flex flex-col gap-3 lg:gap-4">
                                 @foreach ($sideArticles as $item)
                                     @php $meta = $getNewsMeta($item); @endphp
                                     <article data-news-item data-news-title="{{ $item['title'] }}"
                                              data-spotlight data-spring-hover
-                                             class="group flex w-[82vw] max-w-[330px] shrink-0 snap-center items-center gap-3.5 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-slate-200/70 transition duration-300 hover:ring-blue-200 hover:shadow-soft-lg lg:w-auto lg:max-w-none lg:flex-1 lg:gap-4">
+                                             class="group flex items-center gap-3.5 rounded-2xl bg-white p-3.5 shadow-soft ring-1 ring-slate-200/70 transition duration-300 hover:ring-blue-200 hover:shadow-soft-lg sm:p-4 lg:flex-1 lg:gap-4">
                                     <a href="{{ route('news.show', $item['slug']) }}" class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-surface sm:h-28 sm:w-32">
                                         <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" width="495" height="400"
                                              class="h-full w-full object-cover transition duration-500 ease-brand group-hover:scale-105">

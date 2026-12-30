@@ -19,7 +19,7 @@
 
 @section('content')
     {{-- Full-Bleed Centered Cinematic Hero + Floating 4-Product Dock --}}
-    <section class="relative -mt-[76px] overflow-hidden bg-syariah-motif pt-24 pb-12 text-white sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
+    <section class="relative -mt-[56px] overflow-hidden bg-syariah-motif pt-20 pb-10 text-white md:-mt-[76px] md:pt-32 md:pb-16 lg:pt-36 lg:pb-20">
         {{-- Animated Geometric Syariah Linework --}}
         <svg class="pointer-events-none absolute -right-20 top-10 h-[460px] w-[460px] opacity-25 motion-float" aria-hidden="true" viewBox="0 0 240 240" fill="none">
             <rect x="45" y="45" width="150" height="150" rx="8" stroke="#4ade80" stroke-width="1.2" class="svg-draw"/>
@@ -48,8 +48,8 @@
                 </div>
             </div>
 
-            {{-- Floating Interactive 4-Product Dock (Swipeable on Mobile, Grid on Tablet/Desktop) --}}
-            <div id="produk" data-stagger class="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+            {{-- Floating Interactive 4-Product Dock (2x2 Grid on Mobile, 4-Col Grid on Desktop) --}}
+            <div id="produk" data-stagger class="mt-9 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-4">
                 @foreach ($products as $product)
                     @php
                         $theme = $productThemes[$product['slug']] ?? 'from-blue-500/20 to-teal-500/10 ring-white/20';
@@ -57,17 +57,17 @@
                     <a href="{{ route('products.show', $product['slug']) }}"
                        data-tilt-card
                        data-spotlight
-                       class="group flex w-[76vw] max-w-[270px] shrink-0 snap-center flex-col justify-between rounded-2xl bg-gradient-to-br {{ $theme }} p-5 text-left ring-1 backdrop-blur-sm transition duration-300 hover:ring-white/45 will-change-transform sm:w-auto sm:max-w-none">
+                       class="group flex flex-col justify-between rounded-2xl bg-gradient-to-br {{ $theme }} p-3.5 text-left ring-1 backdrop-blur-sm transition duration-300 hover:ring-white/45 will-change-transform sm:p-5">
                         <div>
-                            <div class="flex h-36 items-center justify-center rounded-xl bg-white/95 p-3">
+                            <div class="flex h-24 items-center justify-center rounded-xl bg-white/95 p-2.5 sm:h-36 sm:p-3">
                                 <img src="{{ asset($product['image']) }}" alt="{{ $product['title'] }}" width="234" height="300"
                                      @if($loop->first) fetchpriority="high" @endif
                                      class="max-h-full w-auto object-contain transition duration-300 group-hover:scale-105">
                             </div>
-                            <h2 class="mt-4 text-lg font-bold text-white group-hover:text-amber-300 transition">{{ $product['title'] }}</h2>
-                            <p class="mt-1.5 text-xs leading-relaxed text-white/80">{{ $product['summary'] }}</p>
+                            <h2 class="mt-3 text-sm font-bold text-white group-hover:text-amber-300 transition sm:mt-4 sm:text-lg">{{ $product['title'] }}</h2>
+                            <p class="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/80 sm:mt-1.5 sm:line-clamp-none sm:text-xs">{{ $product['summary'] }}</p>
                         </div>
-                        <span class="mt-4 inline-block text-xs font-semibold text-emerald-300 underline underline-offset-4 group-hover:text-white">
+                        <span class="mt-3 inline-block text-[11px] font-semibold text-emerald-300 underline underline-offset-4 group-hover:text-white sm:mt-4 sm:text-xs">
                             Lihat {{ $product['title'] }}
                         </span>
                     </a>
@@ -232,17 +232,19 @@
                 </div>
 
                 @if (count($otherNews) > 0)
-                    <div data-stagger class="mt-10 grid gap-6 md:grid-cols-3">
+                    <div data-stagger class="mt-8 grid gap-4 sm:mt-10 md:grid-cols-3 md:gap-6">
                         @foreach ($otherNews as $item)
-                            <article data-spring-hover class="group">
-                                <a href="{{ route('news.show', $item['slug']) }}" class="block overflow-hidden rounded-2xl bg-surface">
+                            <article data-spring-hover class="group flex items-center gap-3.5 rounded-2xl bg-surface-warm p-3 md:block md:bg-transparent md:p-0">
+                                <a href="{{ route('news.show', $item['slug']) }}" class="block h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-surface md:h-auto md:w-full md:rounded-2xl">
                                     <img src="{{ asset($item['image']) }}" alt="{{ $item['title'] }}" width="495" height="400"
-                                         class="aspect-[5/4] w-full object-cover transition duration-300 group-hover:scale-105">
+                                         class="h-full w-full object-cover transition duration-300 group-hover:scale-105 md:aspect-[5/4]">
                                 </a>
-                                <time class="mt-3 block text-xs font-medium tabular-nums text-slate-500">{{ $item['date'] }}</time>
-                                <h3 class="mt-1 line-clamp-2 text-base font-bold leading-snug text-brand-navy group-hover:text-blue-700 transition">
-                                    <a href="{{ route('news.show', $item['slug']) }}">{{ $item['title'] }}</a>
-                                </h3>
+                                <div class="min-w-0 flex-1 md:mt-3">
+                                    <time class="block text-[11px] font-medium tabular-nums text-slate-500 sm:text-xs">{{ $item['date'] }}</time>
+                                    <h3 class="mt-1 line-clamp-2 text-sm font-bold leading-snug text-brand-navy group-hover:text-blue-700 transition sm:text-base">
+                                        <a href="{{ route('news.show', $item['slug']) }}">{{ $item['title'] }}</a>
+                                    </h3>
+                                </div>
                             </article>
                         @endforeach
                     </div>

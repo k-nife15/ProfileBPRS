@@ -41,9 +41,9 @@
         $waUrl = 'https://wa.me/' . $site['whatsapp_number'] . '?text=' . rawurlencode("Assalamu'alaikum Bank Mitra Syariah, saya ingin berkonsultasi mengenai layanan.");
     @endphp
 
-    {{-- 21st.dev-style Floating Pill Header --}}
-    <div class="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8 pointer-events-none">
-        <header id="site-header" class="pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 rounded-full bg-white/90 px-4 shadow-soft ring-1 ring-slate-900/10 backdrop-blur-md transition-shadow duration-200 sm:px-6">
+    {{-- Mobile Flush Top Bar / Desktop Floating Pill Header --}}
+    <div class="sticky top-0 z-40 px-0 pt-0 md:px-6 md:pt-3 lg:px-8 pointer-events-none">
+        <header id="site-header" class="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-4 shadow-soft backdrop-blur-md transition-shadow duration-200 md:h-16 md:gap-4 md:rounded-full md:border-0 md:bg-white/90 md:px-6 md:ring-1 md:ring-slate-900/10">
             <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2.5" aria-label="Beranda Bank Mitra Syariah Ponorogo">
                 <img src="{{ asset('images/logo-bprs.png') }}" alt="Bank Mitra Syariah Ponorogo" width="300" height="212" class="h-8 w-auto shrink-0 object-contain sm:h-9">
                 <span class="truncate text-xs font-bold tracking-tight text-brand-navy sm:text-sm md:hidden lg:block">{{ $site['name'] }}</span>
@@ -232,32 +232,32 @@
         </div>
     </footer>
 
-    {{-- Mobile App Bottom Navigation Bar --}}
+    {{-- Mobile App Docked Bottom Navigation Bar --}}
     <nav aria-label="Navigasi cepat seluler"
-         class="fixed inset-x-3 bottom-3 z-40 rounded-2xl bg-white/95 p-1.5 shadow-hero ring-1 ring-slate-900/10 backdrop-blur-md md:hidden">
-        <div class="grid grid-cols-5 gap-1">
+         class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200/85 bg-white/95 px-2 pb-[max(0.45rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-4px_20px_rgba(15,41,66,0.08)] backdrop-blur-md md:hidden">
+        <div class="mx-auto grid max-w-md grid-cols-5 gap-1">
             <a href="{{ route('home') }}"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isHome ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] transition {{ $isHome ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 <span>Beranda</span>
             </a>
             <a href="{{ route('products.index') }}"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isProducts ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] transition {{ $isProducts ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                 <span>Produk</span>
             </a>
             <a href="{{ route('news.index') }}"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isNews ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] transition {{ $isNews ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
                 <span>Berita</span>
             </a>
             <a href="{{ route('profile') }}"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isProfile ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] transition {{ $isProfile ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
                 <span>Profil</span>
             </a>
             <a href="{{ route('contact') }}"
-               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] transition {{ $isContact ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
+               class="flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] transition {{ $isContact ? 'bg-brand-navy font-semibold text-white' : 'font-medium text-slate-600 hover:bg-surface' }}">
                 <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span>Kontak</span>
             </a>
