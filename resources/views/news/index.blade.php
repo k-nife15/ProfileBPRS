@@ -59,17 +59,17 @@
 
             {{-- Interactive Filter & Search Bar --}}
             <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tampilan berita dan video">
+                <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filter tampilan berita dan video">
                     <button type="button" data-news-filter="all" aria-pressed="true"
-                            class="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy transition sm:h-10">
                         Semua
                     </button>
                     <button type="button" data-news-filter="articles" aria-pressed="false"
-                            class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                         Berita ({{ count($news) }})
                     </button>
                     <button type="button" data-news-filter="videos" aria-pressed="false"
-                            class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                         Video ({{ count($videos) }})
                     </button>
                 </div>

@@ -74,17 +74,17 @@
                     </p>
                 </div>
 
-                <div class="flex flex-wrap gap-2">
+                <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                    <a href="#katalog-subproduk"
+                       class="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy shadow-soft hover:bg-slate-100 transition sm:h-10">
+                        {{ count($subProducts) }} Sub-Produk Lengkap
+                    </a>
                     @foreach ($orderedCategories as $cat)
                         <a href="#{{ $cat['slug'] }}"
-                           class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                           class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                             {{ $cat['title'] }}
                         </a>
                     @endforeach
-                    <a href="#katalog-subproduk"
-                       class="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy shadow-soft hover:bg-slate-100 transition">
-                        {{ count($subProducts) }} Sub-Produk Lengkap
-                    </a>
                 </div>
             </div>
         </div>
@@ -200,17 +200,17 @@
                 </div>
 
                 {{-- Light-Theme Interactive Filter Pills --}}
-                <div class="flex flex-wrap gap-2" role="group" aria-label="Filter sub-produk">
+                <div class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Filter sub-produk">
                     <button type="button" data-product-filter="all" data-filter-theme="light" aria-pressed="true"
-                            class="inline-flex h-10 items-center rounded-full bg-brand-navy px-4 text-xs font-semibold text-white shadow-soft transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-brand-navy px-4 text-xs font-semibold text-white shadow-soft transition sm:h-10">
                         Semua ({{ count($subProducts) }})
                     </button>
                     <button type="button" data-product-filter="tabungan" data-filter-theme="light" aria-pressed="false"
-                            class="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:text-brand-navy transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:text-brand-navy transition sm:h-10">
                         Tabungan ({{ $tabunganCount }})
                     </button>
                     <button type="button" data-product-filter="pembiayaan" data-filter-theme="light" aria-pressed="false"
-                            class="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:text-brand-navy transition">
+                            class="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-xs font-semibold text-slate-600 ring-1 ring-slate-200 hover:text-brand-navy transition sm:h-10">
                         Pembiayaan ({{ $pembiayaanCount }})
                     </button>
                 </div>

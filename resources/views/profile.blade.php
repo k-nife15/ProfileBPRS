@@ -71,14 +71,7 @@
             </p>
 
             {{-- Quick Links to Profile Sub-Pages --}}
-            <div class="mt-7 flex flex-wrap gap-2">
-                @foreach ($profileHub as $sub)
-                    <a href="{{ route($sub['route']) }}"
-                       class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white hover:text-brand-navy transition">
-                        {{ $sub['title'] }}
-                    </a>
-                @endforeach
-            </div>
+            @include('profile._subnav')
         </div>
     </section>
 

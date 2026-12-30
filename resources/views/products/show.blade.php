@@ -74,24 +74,24 @@
                 <p class="mt-2.5 text-lg font-medium text-emerald-300">{{ $product['headline'] }}</p>
                 <p class="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">{{ $product['overview'] }}</p>
 
-                <div class="mt-7 flex flex-wrap gap-2.5">
+                <div class="no-scrollbar -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 whitespace-nowrap sm:mx-0 sm:mt-7 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
+                    <a href="{{ route('products.index') }}"
+                       class="inline-flex h-9 shrink-0 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy shadow-soft hover:bg-slate-100 transition sm:h-10">
+                        Semua Produk
+                    </a>
                     @if (!empty($product['subproducts']) || !empty($product['features']) || !empty($product['tenors']))
                         <a href="#fitur-program"
-                           class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                           class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                             {{ !empty($product['subproducts']) ? 'Pilihan Program' : (!empty($product['tenors']) ? 'Pilihan Tenor' : 'Fitur & Biaya') }}
                         </a>
                     @endif
                     <a href="#manfaat"
-                       class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                       class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                         Manfaat &amp; Keunggulan
                     </a>
                     <a href="#persyaratan"
-                       class="inline-flex h-10 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition">
+                       class="inline-flex h-9 shrink-0 items-center rounded-full bg-white/12 px-4 text-xs font-semibold text-white ring-1 ring-white/15 hover:bg-white/20 transition sm:h-10">
                         Persyaratan
-                    </a>
-                    <a href="{{ route('products.index') }}"
-                       class="inline-flex h-10 items-center rounded-full bg-white px-4 text-xs font-semibold text-brand-navy shadow-soft hover:bg-slate-100 transition">
-                        Semua Produk
                     </a>
                 </div>
             </div>
